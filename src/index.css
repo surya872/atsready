@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  font-family: 'Inter', system-ui, 'Segoe UI', sans-serif;
+  background-color: #07070b;
+}
+
+@layer components {
+  /* Frosted glass surface used for cards, panels, and modals in the dark UI. */
+  .glass-panel {
+    background-color: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+  }
+
+  .btn-primary {
+    @apply rounded-lg bg-gradient-to-r from-brand-500 to-fuchsia-500 px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply rounded-lg border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:bg-white/[0.07];
+  }
+
+  .input-dark {
+    @apply w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-brand-400 focus:bg-white/[0.06] focus:ring-2 focus:ring-brand-500/30;
+  }
+}
+
+/* The PDF capture target is always rendered off-screen so we can export
+   a clean PDF regardless of which tab/section is visible on screen. */
+.pdf-capture-host {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  width: 816px; /* 8.5in @ 96dpi, matches US Letter */
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #pdf-resume-content,
+  #pdf-resume-content * {
+    visibility: visible;
+  }
+  #pdf-resume-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.4);
+  border-radius: 8px;
+}

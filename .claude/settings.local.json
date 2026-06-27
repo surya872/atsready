@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(npm run *)",
+      "Bash(echo \"PID: $!\")",
+      "Bash(sleep 3 && cat /tmp/vite-out.log)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(kill 79202 79219)",
+      "Bash(node server/dev-server.js)",
+      "Read(//tmp/**)",
+      "Bash(xargs ps -p)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" -X POST http://localhost:8787/api/parse-resume -H \"Content-Type: application/json\" -d '{\"text\":\"test\"}')",
+      "Bash(curl -s -X POST http://localhost:8787/api/parse-resume -H \"Content-Type: application/json\" -d '{\"resumeText\":\"John Doe\\\\njohn@example.com\\\\nSoftware Engineer at Acme 2020-2023\"}')",
+      "Bash(curl -s -X POST http://localhost:8787/api/parse-resume -H 'Content-Type: application/json' -d '{\"resumeText\":\"John Doe\\\\njohn@example.com\\\\n+1-555-0100\\\\nAustin, TX\\\\n\\\\nEDUCATION\\\\nMasterofScienceinComputerScience\\\\nUniversityofIllinoisSpringfield\\\\nAug 2022 - May 2024\\\\nGPA: 3.9\\\\n\\\\nEXPERIENCE\\\\nJuniorJavaDeveloper\\\\nPergo\\\\nRajahmundry, India\\\\nSeptember 2020 - January 2022\\\\nDevelopedandsupportedapplicationsusingAngularand.NET\\\\nAssistedindebuggingandresolvingissues\\\\n\\\\nSKILLS\\\\nJava, Angular, .NET, SQL Server\\\\n\\\\nPROJECTS\\\\nResumeParser\\\\nBuilt a resume parsing tool using Python and SpaCy\"}')",
+      "Bash(python3 -m json.tool)",
+      "Bash(python3 -c ' *)",
+      "Bash(brew install *)",
+      "Bash(ruflo --version)",
+      "Bash(npx vite *)",
+      "Bash(node -e ' *)",
+      "Bash(lsof -ti:8787)",
+      "Bash(xargs kill -9)"
+    ]
+  }
+}
